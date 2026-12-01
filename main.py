@@ -14,7 +14,7 @@ for i in range(32):
 PM=[];PK=[]
 for i in range(32):
  r=i//4;f=(i%4)*2+(r&1);PM.append(3*r+(2 if 2<=f<=5 else 0)+(2 if r==0 else 0));PK.append(6-(abs(2*r-7)+abs(2*f-7))//2)
-T={};H=[0]*1024;N=[0];LIM=20000
+T={};H=[0]*1024;N=[0];LIM=15000;K=[[0,0] for _ in range(64)]
 class X(Exception):pass
 def jm(b,i,p,s,pa,ca,o):
  f=0
@@ -64,7 +64,7 @@ def neg(b,s,d,a,be,pl,nc,q):
   if not ms[0][1] or q<=0:return ev(b,s)
   d=0
  bm=e[3] if e else None
- ms.sort(key=lambda m:(-len(m[1]),m[2]==m[3],-H[m[0][0]*32+m[0][-1]]))
+ ms.sort(key=lambda m:(-len(m[1]),m[2]==m[3],-(m[0][0]*32+m[0][-1] in K[pl]),-H[m[0][0]*32+m[0][-1]]))
  if bm:
   try:ms.remove(bm);ms.insert(0,bm)
   except ValueError:pass
@@ -82,7 +82,9 @@ def neg(b,s,d,a,be,pl,nc,q):
   if bs>al:al=bs
   if al>=be:
    cut=1
-   if not m[1]:H[m[0][0]*32+m[0][-1]]+=1<<d
+   if not m[1]:
+    e=m[0][0]*32+m[0][-1];H[e]+=1<<d
+    if K[pl][0]!=e:K[pl][1]=K[pl][0];K[pl][0]=e
    break
  if len(T)>200000:T.clear()
  T[k]=(d,1 if cut else 0 if bs>a else 2,bs,bi)
