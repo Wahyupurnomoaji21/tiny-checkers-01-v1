@@ -77,7 +77,7 @@ def neg(b,s,d,a,be,pl,nc,q):
   v=-neg(b,1-s,d-1 if d>0 else 0,w[0],w[1],pl+1,0 if m[1] else nc+1,q-1 if d<=0 else q)
   if j and al<v<be:v=-neg(b,1-s,d-1 if d>0 else 0,-be,-al,pl+1,0 if m[1] else nc+1,q-1 if d<=0 else q)
   b[m[0][-1]]=0;b[m[0][0]]=m[2]
-  for c,v in m[1]:b[c]=v
+  for c,w in m[1]:b[c]=w
   if v>bs:bs=v;bi=m
   if bs>al:al=bs
   if al>=be:
@@ -102,7 +102,7 @@ def choose(pos,legal):
     b[m[0][-1]]=m[3]
     v=-neg(b,1-s,d-1,-10**9,-al,1,0 if m[1] else nc+1,20)
     b[m[0][-1]]=0;b[m[0][0]]=m[2]
-    for c,v in m[1]:b[c]=v
+    for c,w in m[1]:b[c]=w
     if v>al:al=v;bt=m
    ms.remove(bt);ms.insert(0,bt)
   except X:break
