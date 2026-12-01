@@ -14,7 +14,7 @@ for i in range(32):
 PM=[];PK=[]
 for i in range(32):
  r=i//4;f=(i%4)*2+(r&1);PM.append(3*r+(2 if 2<=f<=5 else 0)+(2 if r==0 else 0));PK.append(6-(abs(2*r-7)+abs(2*f-7))//2)
-T={};H=[0]*1024;N=[0];LIM=15000
+T={};H=[0]*1024;N=[0];LIM=20000
 class X(Exception):pass
 def jm(b,i,p,s,pa,ca,o):
  f=0
